@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-require('dotenv').config({ path: __dirname + '/.env.local' });
+const fs = require('fs');
+const path = require('path');
+const envPath = path.join(__dirname, '.env.local');
+const envContent = fs.readFileSync(envPath, 'utf8');
+envContent.split('\n').forEach(line => {
+  const [key, ...vals] = line.split('=');
+  if (key && vals.length) process.env[key.trim()] = vals.join('=').trim();
+});
 const { McpServer } = require('@modelcontextprotocol/sdk/server/mcp.js');
 const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio.js');
 const { createClient } = require('@supabase/supabase-js');
